@@ -8,3 +8,29 @@
   height: 80vh;
   overflow-y: auto;
 }
+
+.paper[data-paper] {
+  background-color: #fff;
+  color: #202020;
+  overflow-wrap: anywhere;
+
+  &[data-paper="off-white"] {
+    background-color: #f5f1e4;
+  }
+
+  &[data-paper="lines"] {
+    line-height: 1.5;
+    background-image: repeating-linear-gradient(
+      to bottom, #edf3e8 0 1.5em, #fff 1.5em 3em
+    );
+    background-position: left bottom;
+  }
+
+  &[data-ink="faded"] {
+    color: #484848;
+  }
+
+  &[data-ink="dry"] {
+    color: #666;
+  }
+}
