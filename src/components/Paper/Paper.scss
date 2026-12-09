@@ -7,6 +7,26 @@
   box-sizing: border-box;
   height: 80vh;
   overflow-y: auto;
+  line-height: 1.5;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.impressions {
+  display: grid;
+  grid-auto-columns: 1ch;
+  grid-auto-rows: 1.5rem;
+  white-space: pre;
 }
 
 .paper[data-paper] {

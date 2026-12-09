@@ -1,12 +1,20 @@
 import type { SettingsValues } from "../../types/SettingsValues"
 import "./Paper.scss"
 
+export interface InkImpression {
+  id: number
+  row: number
+  column: number
+  glyph: string
+}
+
 export interface PaperProps {
   buffer: string[];
+  impressions: InkImpression[];
   settings?: SettingsValues;
 }
 
-export const Paper = ({ buffer, settings }: PaperProps) => {
+export const Paper = ({ buffer, impressions, settings }: PaperProps) => {
   const output = buffer.join("")
 
   return (
@@ -20,9 +28,14 @@ export const Paper = ({ buffer, settings }: PaperProps) => {
       style={settings && { width: `${settings.width}ch` }}
     >
       <div>
-        {output}
-        {/* Give a trailing newline a visible empty line before more text arrives. */}
-        {output.endsWith("\n") && <br aria-hidden="true" />}
+        <span className="visuallyHidden">{output}</span>
+        <div className="impressions" aria-hidden="true">
+          {impressions.map((imp) => (
+            <span key={imp.id} style={{ gridRow: imp.row + 1, gridColumn: imp.column + 1 }}>
+              {imp.glyph}
+            </span>
+          ))}
+        </div>
       </div>
     </section>
   )

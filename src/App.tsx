@@ -4,17 +4,22 @@ import type { SettingsValues } from "./types/SettingsValues";
 import { useEffect, useState } from "react";
 import "./App.scss";
 import { TerminalInput } from "./components/TerminalInput/TerminalInput";
-import { Paper } from "./components/Paper/Paper";
 import { RustTransport } from "./services/RustTransport"
+import { useInk } from "./hooks/useInk"
+import { Paper } from "./components/Paper/Paper"
 
 function App() {
   const [buffer, setBuffer] = useState<string[]>([]);
   const [settings, setSettings] = useState<SettingsValues>();
   const [startupError, setStartupError] = useState<string>()
   const [transport] = useState(() => new RustTransport())
+  const [impressions, ink] = useInk()
 
   useEffect(() => {
-    transport.onData(data => setBuffer(previous => [...previous, data]))
+    transport.onData(data => {
+      setBuffer(previous => [...previous, data])
+      ink(data)
+    })
 
     void transport.start().catch(error => setStartupError(String(error)))
   }, [transport])
@@ -43,7 +48,7 @@ function App() {
 
   return (
     <main className="viewport" aria-label="Terminal">
-      <Paper buffer={buffer} settings={settings} />
+      <Paper buffer={buffer} impressions={impressions} settings={settings} />
       {startupError && <p role="alert">Could not start the terminal. {startupError}</p>}
       <TerminalInput transport={transport} />
     </main>
